@@ -1,0 +1,9 @@
+{
+  "include": ["thermal"], "exclude": ["retracted"], "classes": ["G01N"],
+  "documents": [
+    {"id": "a", "text": "Thermal calibration", "class_codes": []},
+    {"id": "b", "text": "Calibration", "class_codes": ["G01N25/00"]},
+    {"id": "c", "text": "Retracted thermal calibration", "class_codes": ["G01N25/00"]}
+  ],
+  "grades": {"a": {"grade": "A", "evidence": "Fixture title directly names the topic."}}
+}

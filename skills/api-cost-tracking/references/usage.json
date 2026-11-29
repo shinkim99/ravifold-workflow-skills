@@ -1,0 +1,4 @@
+[
+  {"provider":"synthetic","model":"cloud-model","stage":"draft","input_tokens":1000,"output_tokens":500},
+  {"provider":"synthetic","model":"cloud-model","stage":"review","input_tokens":700,"output_tokens":300}
+]

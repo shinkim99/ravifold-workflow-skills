@@ -1,0 +1,17 @@
+{
+  "schema": "scholarly-search-replay/1",
+  "attempts": [
+    {
+      "attempt": "initial", "provider": "Synthetic first index", "original_query": "example material",
+      "executed_query": "example material", "source_url": "https://example.org/first?q=example+material",
+      "results": [{"doi": "10.99999/synthetic-a", "source_id": "a", "source_url": "https://example.org/first/a"},
+                  {"doi": "10.99999/synthetic-b", "source_id": "b", "source_url": "https://example.org/first/b"}]
+    },
+    {
+      "attempt": "fallback", "provider": "Synthetic second index", "original_query": "example material",
+      "executed_query": "example AND material", "source_url": "https://example.org/second?q=example+AND+material",
+      "results": [{"doi": "https://doi.org/10.99999/SYNTHETIC-A", "source_id": "external-a", "source_url": "https://example.org/second/a"},
+                  {"doi": null, "source_id": "external-c", "source_url": "https://example.org/second/c"}]
+    }
+  ]
+}

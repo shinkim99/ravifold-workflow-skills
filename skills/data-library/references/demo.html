@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local measurement library demo</title>
+<p id="result" role="status">Checking IndexedDB export and import…</p>
+<script type="module">
+  import { openLibrary, saveRecords, readRecords, exportRecords, importRecords } from '../scripts/library.mjs';
+  const prefix = `ravifold-demo-${crypto.randomUUID()}`;
+  const names = [`${prefix}-source`, `${prefix}-restored`];
+  const opened = [];
+  const result = document.getElementById('result');
+  try {
+    for (const name of names) opened.push(await openLibrary(name));
+    const [source, restored] = opened;
+    await saveRecords(source, [{id:'trial-1', family:'thermal', label:'Sample A', favorite:true}]);
+    const exported = await exportRecords(source);
+    await importRecords(restored, exported);
+    const [row] = await readRecords(restored);
+    if (!row.favorite || row.family !== 'thermal') throw new Error('Round trip differs');
+    let rejected = false;
+    try { await importRecords(restored, '{"schema":"local-measurements/1","records":[{"id":"trial-1"}]}'); }
+    catch (error) { rejected = error instanceof TypeError; }
+    if (!rejected || (await exportRecords(restored)) !== exported) throw new Error('Invalid import changed the library');
+    result.textContent = 'Passed: round trip and invalid-import check.';
+  } catch (error) {
+    result.textContent = `Failed: ${error.message}`;
+  } finally {
+    opened.forEach(db => db.close());
+    names.forEach(name => indexedDB.deleteDatabase(name));
+  }
+</script>
+</html>

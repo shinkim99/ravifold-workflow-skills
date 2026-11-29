@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Theme and logo fallback</title>
+<script>
+  const themeKey = 'ravifold-demo-logo-theme';
+  let storedTheme;
+  try { storedTheme = localStorage.getItem(themeKey); } catch {}
+  document.documentElement.dataset.theme = ['light', 'dark'].includes(storedTheme)
+    ? storedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<style>
+  :root { color-scheme: light; color: #142d24; background: #f1faf3; font: 1rem sans-serif; }
+  :root[data-theme="dark"] { color-scheme: dark; color: #f0f7f3; background: #142d24; }
+  body { padding: 2rem; }
+</style>
+<p><img id="logo" src="absent-logo.png" alt="Example Laboratory"><span id="brand" hidden>Example Laboratory</span></p>
+<button type="button" id="switch">Switch theme</button>
+<script>
+  const logo = document.getElementById('logo');
+  const fallback = () => {
+    logo.hidden = true;
+    document.getElementById('brand').hidden = false;
+  };
+  logo.addEventListener('error', fallback);
+  if (logo.complete && !logo.naturalWidth) fallback();
+  document.getElementById('switch').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(themeKey, root.dataset.theme); } catch {}
+  });
+</script>
+</html>

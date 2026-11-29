@@ -1,0 +1,30 @@
+<!-- logo-selfadaptive.svg -- 자산 내장 방식(권장 1순위, W2b 정정).
+     SVG 파일 내부에 <style>과 @media (prefers-color-scheme: dark)를
+     넣어, 이 SVG를 <img src="..."> 로 외부 파일 링크만 해도 OS/브라우저의
+     다크모드 설정에 따라 자동으로 색이 전환된다. 외부 HTML 구조나
+     JS 테마 토글러(logo-swap.js)와 완전히 독립적으로 동작한다.
+
+     한계(SKILL.md "알려진 한계" 참고): 이 방식은 OS의 prefers-color-scheme만
+     본다 -- 축3(design-theme-auth)의 data-theme 수동 토글과는 무관하다.
+     사용자가 앱 안에서 라이트로 수동 토글해도 OS가 다크면 이 로고는
+     계속 다크 색으로 보인다. 수동 토글과 반드시 일치해야 하는 앱은
+     이 방식 대신 logo-swap.js(2벌 이미지 + data-theme 감시)를 쓸 것.
+
+     바꿀 곳: <style> 안의 색상값(#16181c/#e7e9ea, 축3 theme.css의
+     --fg 라이트/다크 값과 맞춰둔 것 -- 프로젝트 팔레트에 맞게 교체),
+     그리고 class="logo-shape"가 붙은 도형을 실제 로고 벡터로 교체
+     (아래는 자리표시용 원+글자). -->
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REPLACE-ME-브랜드명">
+  <style>
+    /* 기본값(라이트) -- 축3 theme.css의 --fg 라이트 값(#16181c)과 동일하게 맞춤 */
+    .logo-shape { fill: #16181c; stroke: #16181c; }
+    @media (prefers-color-scheme: dark) {
+      /* 축3 theme.css의 --fg 다크 값(#e7e9ea)과 동일하게 맞춤 */
+      .logo-shape { fill: #e7e9ea; stroke: #e7e9ea; }
+    }
+  </style>
+  <!-- REPLACE-ME: 아래 두 도형을 실제 로고 벡터로 교체. class="logo-shape"만 유지하면
+       위 <style>의 미디어쿼리가 자동 적용된다. -->
+  <circle class="logo-shape" cx="16" cy="16" r="14" fill="none" stroke-width="2"/>
+  <text class="logo-shape" x="16" y="21" text-anchor="middle" font-size="14" font-weight="800">L</text>
+</svg>

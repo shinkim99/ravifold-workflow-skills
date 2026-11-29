@@ -1,0 +1,8 @@
+{
+  "title": "Synthetic calibration report",
+  "summary": "Two instruments agreed within the declared tolerance for the reference test.",
+  "analysis": "The supplied fixture contains two observations. The independent repeat is pending.",
+  "drafts": [{"role": "Measurements", "body": "Calibration table checked.", "citations": ["Fixture A, row 2"]}],
+  "review": ["Repeat the check after sensor replacement."],
+  "references": ["Fixture A, synthetic calibration worksheet"]
+}

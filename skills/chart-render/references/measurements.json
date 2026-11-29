@@ -1,0 +1,21 @@
+{
+  "schema": "measurement-records/1",
+  "units": {
+    "elapsed_s": "s",
+    "temperature_c": "°C"
+  },
+  "records": [
+    {
+      "elapsed_s": 0.0,
+      "temperature_c": 0.0
+    },
+    {
+      "elapsed_s": 1.0,
+      "temperature_c": null
+    },
+    {
+      "elapsed_s": 2.0,
+      "temperature_c": 20.5
+    }
+  ]
+}

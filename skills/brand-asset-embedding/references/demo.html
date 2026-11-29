@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Theme-aware brand mark</title>
+<link rel="stylesheet" href="../scripts/brand.css">
+<style>
+  :root { --fg: #172c28; --bg: #f3f8f6; }
+  [data-theme="dark"] { --fg: #e1fff0; --bg: #132822; }
+  body { background: var(--bg); color: var(--fg); font: 1rem sans-serif; padding: 2rem; }
+  svg { width: 32px; height: 32px; vertical-align: middle; }
+</style>
+<button type="button" id="theme">Switch theme</button>
+<p><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M2 27 16 3 30 27Z"/></svg> Example mark</p>
+<script>
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  });
+</script>
+</html>

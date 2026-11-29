@@ -1,0 +1,18 @@
+<!-- logo-inline.html -- SVG 인라인 삽입 예시 (권장 방식).
+     fill/stroke를 currentColor로 두면 부모의 CSS color 값을 그대로
+     따라간다 -- brand.css가 .brand-logo-wrap svg { color: var(--fg) }
+     로 지정해뒀으므로, 테마가 바뀌면(축3 data-theme 전환) 로고 색도
+     자동으로 같이 바뀐다. 별도 JS 불필요.
+
+     바꿀 곳: <svg> 안의 도형을 실제 로고 벡터로 교체 (아래는
+     자리표시용 원+글자). 비트맵(PNG/JPG) 로고만 있고 SVG가 없으면
+     이 방식을 못 쓴다 -- 그 경우 logo-swap.js(라이트/다크 2벌
+     이미지) 방식을 대신 쓸 것. -->
+
+<div class="brand-logo-wrap">
+  <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="REPLACE-ME-브랜드명">
+    <!-- REPLACE-ME: 아래 두 줄을 실제 로고 벡터 path로 교체 -->
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">L</text>
+  </svg>
+</div>

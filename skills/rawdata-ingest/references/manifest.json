@@ -1,0 +1,18 @@
+{
+  "schema": "raw-ingest-audit/1",
+  "existing": [
+    {
+      "dataset_id": "trial-01",
+      "raw_sha256": "06c549e4a0da98c9435d75fdd45fdcd9cd9414b600a4243ebfd02ccefe0bd06f",
+      "metadata_sha256": "415e28163928a4e42addb5bceba0cccf3c6aefde43f8c962444e8fc4846054a1"
+    }
+  ],
+  "candidate": {
+    "dataset_id": "trial-01",
+    "metadata_source_sha256": "06c549e4a0da98c9435d75fdd45fdcd9cd9414b600a4243ebfd02ccefe0bd06f",
+    "metadata": {
+      "instrument": "synthetic thermometer",
+      "units": "°C"
+    }
+  }
+}
