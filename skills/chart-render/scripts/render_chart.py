@@ -23,8 +23,9 @@ def render(source, output, view):
     payload = json.loads(source.read_text(encoding="utf-8"))
     if payload["schema"] != "measurement-records/1" or payload["units"] != {"elapsed_s": "s", "temperature_c": "°C"}:
         raise ValueError("expected measurement-records/1 with seconds and °C")
-    records = sorted((numeric(row["elapsed_s"]), math.nan if row["temperature_c"] is None
-                      else numeric(row["temperature_c"])) for row in payload["records"])
+    records = [(numeric(row["elapsed_s"]), math.nan if row["temperature_c"] is None
+                else numeric(row["temperature_c"])) for row in payload["records"]]
+    records.sort(key=lambda point: point[0])
     observed = [value for _, value in records if not math.isnan(value)]
     if not observed:
         raise ValueError("no observed temperatures")

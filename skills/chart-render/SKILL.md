@@ -14,4 +14,6 @@ python scripts/render_chart.py references/measurements.json trend.png --view tre
 python scripts/render_chart.py references/measurements.json distribution.svg --view distribution
 ```
 
+The trend view sorts by elapsed time and keeps the supplied row order for observations sharing a timestamp. This preserves the recorded sequence when a logger writes several readings in one clock tick.
+
 The renderer prints the same data range and observation count for either view. It adds human-readable provenance metadata to PNG. Check displayed units and source counts, then open both exports. CSV exports intended for desktop Excel can use a UTF-8 BOM if the consuming workflow requires it.
