@@ -5,6 +5,14 @@ description: Reconcile a canonical local file and its mirror using a recorded SH
 
 # Conflict-preserving local mirror
 
+To review two edits to a shared text file, save the common base and run:
+
+```sh
+python scripts/reconcile.py --preview base.md canonical.md mirror.md
+```
+
+This read-only preview requires Git on PATH and three existing UTF-8 text files. It passes snapshots to `git merge-file --stdout --diff3`. Read the JSON `text` field for the proposed merge. Separate edits can combine with status `clean` (exit 0). Overlapping edits include labeled conflict markers (exit 1). Input or tool errors exit 2. All three original files retain their bytes. Review the proposed text before applying it. The SHA-only reconciliation policy below is available when the common base text is unavailable.
+
 Start with explicit canonical and mirror locations and the SHA-256 from the last successful reconciliation. Use a separate resolved root for each side. Only reconcile the files in the application's allowed set. Provide a single writer that can serialize edits across the comparison and copy operations.
 
 - When both files have the same bytes, record their digest as the new baseline.

@@ -4,6 +4,8 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 
@@ -91,8 +93,38 @@ def demo():
     print(json.dumps([first, second, third, fourth]))
 
 
+def preview(base, canonical, mirror):
+    """Use Git on snapshots of three UTF-8 files. Leave working files alone."""
+    with TemporaryDirectory() as directory:
+        copies = []
+        for label, path in (("canonical", canonical), ("base", base), ("mirror", mirror)):
+            data = read(path)
+            if data is None or b"\x00" in data:
+                raise ValueError(f"{label} must be an existing UTF-8 text file")
+            data.decode("utf-8")
+            snapshot = Path(directory) / label
+            snapshot.write_bytes(data)
+            copies.append(snapshot)
+        result = subprocess.run(["git", "merge-file", "--stdout", "--diff3", "-L", "canonical",
+                                 "-L", "base", "-L", "mirror", "--", *copies], capture_output=True)
+    if not 0 <= result.returncode <= 127:
+        raise ValueError(result.stderr.decode("utf-8", errors="replace").strip() or "git merge-file failed")
+    return {"status": "conflict" if result.returncode else "clean", "text": result.stdout.decode("utf-8")}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--demo", required=True, action="store_true")
-    parser.parse_args()
-    demo()
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--demo", action="store_true")
+    action.add_argument("--preview", nargs=3, type=Path, metavar=("BASE", "CANONICAL", "MIRROR"),
+                        help="Preview a three-way text merge using the saved common base and Git")
+    args = parser.parse_args()
+    if args.demo:
+        demo()
+    else:
+        try:
+            proposal = preview(*args.preview)
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"{error}\n")
+        print(json.dumps(proposal))
+        sys.exit(1 if proposal["status"] == "conflict" else 0)
