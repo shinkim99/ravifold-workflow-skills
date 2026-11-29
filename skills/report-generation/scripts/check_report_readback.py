@@ -30,10 +30,22 @@ def readback(path, expected_sha, expected_bytes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path, help="Actual saved artifact to reopen")
-    parser.add_argument("--sha256", required=True, help="Digest independently recorded for the expected artifact")
+    expected = parser.add_mutually_exclusive_group(required=True)
+    expected.add_argument("--sha256", help="Digest independently recorded for the expected artifact")
+    expected.add_argument("--receipt", type=Path, help="JSON emitted by render_report.py with sha256 and bytes")
     parser.add_argument("--bytes", type=int, help="Expected serialized size, when recorded")
     args = parser.parse_args()
-    if not re.fullmatch(r"[\da-fA-F]{64}", args.sha256, re.ASCII):
+    if args.receipt is not None:
+        if args.bytes is not None:
+            parser.error("--receipt already supplies the expected size")
+        try:
+            receipt = json.loads(args.receipt.read_bytes())
+            if not isinstance(receipt, dict) or type(receipt.get("bytes")) is not int:
+                raise ValueError("receipt needs an integer bytes field")
+            args.sha256, args.bytes = receipt.get("sha256"), receipt["bytes"]
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    if not isinstance(args.sha256, str) or not re.fullmatch(r"[\da-fA-F]{64}", args.sha256, re.ASCII):
         parser.error("--sha256 must be a full hexadecimal SHA-256")
     if args.bytes is not None and args.bytes <= 0:
         parser.error("--bytes must be positive")

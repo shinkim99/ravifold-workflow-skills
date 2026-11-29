@@ -15,6 +15,6 @@
 | [scholarly-api-search](../../skills/scholarly-api-search/SKILL.md) | Crossref·Europe PMC 공개 조회 및 재조회 DOI·출처 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/scholarly-api-search.zip) |
 | [keyword-grade-screening](../../skills/keyword-grade-screening/SKILL.md) | 키워드·분류 코드 선별과 별도 검토 등급 기록 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/keyword-grade-screening.zip) |
 | [multi-model-cross-validation](../../skills/multi-model-cross-validation/SKILL.md) | 모델별 주장과 상충하는 검토 근거의 출처 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/multi-model-cross-validation.zip) |
-| [report-generation](../../skills/report-generation/SKILL.md) | 편집·검토·인용을 Markdown에 담고 저장 파일 바이트 확인 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/report-generation.zip) |
+| [report-generation](../../skills/report-generation/SKILL.md) | 편집·검토·인용을 Markdown에 담고 저장 파일 바이트 확인 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/report-generation-v0.2.1/report-generation.zip) |
 
 [설치 파일의 SHA-256 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/SHA256SUMS.txt)
