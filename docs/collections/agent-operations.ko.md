@@ -15,5 +15,6 @@
 | [모델 호출 비용을 작업 단계별로 계산하기](../skills/api-cost-tracking.ko.md) | 사용자가 제공한 일자별 단가와 토큰 사용량을 모델·단계별로 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/api-cost-tracking.zip) |
 | [저장된 컨텍스트 측정값이 기준선에 닿았는지 확인하기](../skills/limit.ko.md) | Context Meter의 JSON에서 관측 시각과 기준선 계산 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/limit.zip) |
 | [설치 ZIP을 확인하고 카탈로그 변경 미리 보기](../skills/oss-radar-register-skill.ko.md) | 공개 ZIP·체크섬 확인 후 이름과 런타임 기준으로 카탈로그 갱신 미리보기 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/oss-radar-register-skill.zip) |
+| [자연어 요청을 실행 조건으로 다듬기](../skills/oss-radar-request-refinement.ko.md) | 대상과 검증 기준을 보완하고 작업 결과마다 근거를 문장 가까이에 표시 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/oss-radar-request-refinement-v0.1.0/oss-radar-request-refinement.zip) |
 
 [v0.2.0 묶음의 SHA-256 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/SHA256SUMS.txt)
