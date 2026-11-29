@@ -10,7 +10,7 @@
 
 ### Context Meter
 
-Codex와 Claude Code에서 컨텍스트를 얼마나 썼는지 Windows 팝업과 브라우저 패널로 확인하세요. [예제와 설치](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md)
+Windows 팝업에서 Codex와 Claude Code의 남은 토큰을 확인하세요. 큰 패널에서는 80% 참고선까지의 거리도 토큰으로 볼 수 있습니다. [예제와 설치](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md)
 
 ### Research Audit Skills
 

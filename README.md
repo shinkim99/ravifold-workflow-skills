@@ -10,7 +10,7 @@ Ravifold makes tools for inspecting coding-agent work, auditing research data, a
 
 ### Context Meter
 
-See context usage for Codex and Claude Code in a Windows popup or browser panel. [Examples and installation](https://github.com/shinkim99/codex-context-meter)
+See how many tokens are left in Codex or Claude Code from a Windows popup. Open the larger panel to see how far you are from the 80% reference line. [Examples and installation](https://github.com/shinkim99/codex-context-meter)
 
 ### Research Audit Skills
 
