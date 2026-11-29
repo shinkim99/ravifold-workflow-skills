@@ -10,7 +10,7 @@
 |---|---|---|
 | [codex-claudecode-bridge](../../skills/codex-claudecode-bridge/SKILL.md) | 승인 계획의 요청·단계·판본·실행자를 수신 영수증과 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/codex-claudecode-bridge.zip) |
 | [loop-rag-injection](../../skills/loop-rag-injection/SKILL.md) | 승인된 로컬 원문의 해시와 바이트 범위를 결속한 영수증 생성 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/loop-rag-injection.zip) |
-| [instruction-file-generation](../../skills/instruction-file-generation/SKILL.md) | 확인된 진입점과 검증 명령으로 새 AGENTS.md·CLAUDE.md 작성 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/instruction-file-generation.zip) |
+| [instruction-file-generation](../../skills/instruction-file-generation/SKILL.md) | 확인된 진입점과 검증 명령으로 새 AGENTS.md·CLAUDE.md 작성 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/instruction-file-generation-v0.2.1/instruction-file-generation.zip) |
 | [raphael-project-assembly](../../skills/raphael-project-assembly/SKILL.md) | 고정 해시를 대조해 합성 분석 프로젝트를 조립하고 생성된 테스트 실행 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/raphael-project-assembly.zip) |
 | [api-cost-tracking](../../skills/api-cost-tracking/SKILL.md) | 사용자가 제공한 일자별 단가와 토큰 사용량을 모델·단계별로 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/api-cost-tracking.zip) |
 | [limit](../../skills/limit/SKILL.md) | Context Meter의 JSON에서 관측 시각과 기준선 계산 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/limit.zip) |
