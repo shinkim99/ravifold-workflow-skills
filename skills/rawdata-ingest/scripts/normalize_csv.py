@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 FORMATS = (("elapsed_s", "temperature_c"), ("elapsed_ms", "temperature_k"))
+DELIMITERS = {"comma": ",", "tab": "\t", "semicolon": ";"}
 
 
 def number(value):
@@ -17,9 +18,9 @@ def number(value):
     return result
 
 
-def normalize(source):
+def normalize(source, delimiter=","):
     with source.open(encoding="utf-8-sig", newline="") as stream:
-        table = csv.DictReader(stream)
+        table = csv.DictReader(stream, delimiter=delimiter)
         headers = table.fieldnames or []
         matches = [pair for pair in FORMATS if set(pair).issubset(headers)]
         if len(headers) != len(set(headers)) or len(matches) != 1:
@@ -50,9 +51,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--delimiter", choices=DELIMITERS, default="comma",
+                        help="Column separator in the source export (default: comma)")
     args = parser.parse_args()
     try:
-        result = normalize(args.source)
+        result = normalize(args.source, DELIMITERS[args.delimiter])
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
     except (OSError, csv.Error, ValueError) as error:

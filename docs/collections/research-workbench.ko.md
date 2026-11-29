@@ -8,7 +8,7 @@
 
 | 스킬 | 용도 | 설치 ZIP |
 |---|---|---|
-| [rawdata-ingest](../../skills/rawdata-ingest/SKILL.md) | CSV 헤더·단위 정규화와 원본·메타데이터 중복 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/rawdata-ingest.zip) |
+| [rawdata-ingest](../../skills/rawdata-ingest/SKILL.md) | CSV 헤더·단위 정규화와 원본·메타데이터 중복 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/rawdata-ingest-v0.2.1/rawdata-ingest.zip) |
 | [chart-render](../../skills/chart-render/SKILL.md) | 동일 정규화 데이터로 분포·추세 차트와 PNG·SVG 내보내기 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/chart-render.zip) |
 | [chart-interaction](../../skills/chart-interaction/SKILL.md) | 차트 모드별 줌·팬·리셋 범위 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/chart-interaction.zip) |
 | [data-library](../../skills/data-library/SKILL.md) | IndexedDB 데이터 분류·즐겨찾기·검증된 JSON 복원 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/data-library.zip) |
