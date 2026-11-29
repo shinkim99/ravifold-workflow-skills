@@ -9,4 +9,6 @@ Give editors the SHA-256 of the bytes they loaded. Require the read revision whe
 
 Store generated text as a candidate with its starting revision even if the document has changed. Show the candidate separately and let a reviewer explicitly apply it against the current revision. Retain the original authoritative text when a save or generation result is rejected.
 
+Pass the integer ID returned by `retain_candidate` to `get_candidate` and `accept_candidate`. Both raise `IndexError` for an unissued ID. A rejected selection preserves the current document and revision.
+
 Run `python -B scripts/document.py` in this folder. [The runnable example](scripts/document.py) checks a late generator result, a rejected stale save, and explicit acceptance. It uses one in-memory writer protected by a lock. A persistent implementation needs atomic file replacement or a database compare-and-set, plus durable candidate and revision storage.

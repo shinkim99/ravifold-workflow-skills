@@ -10,7 +10,7 @@
 |---|---|---|
 | [refactor-for-change](../../skills/refactor-for-change/SKILL.md) | HTTP 동작 고정과 다음 변경 리허설로 수정 범위 검증 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/refactor-for-change.zip) |
 | [conflict-preserving-local-mirror](../../skills/conflict-preserving-local-mirror/SKILL.md) | SHA-256 기준으로 한쪽 편집 반영, 양쪽 편집·삭제 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/conflict-preserving-local-mirror-v0.2.1/conflict-preserving-local-mirror.zip) |
-| [human-edit-ai-candidate-preservation](../../skills/human-edit-ai-candidate-preservation/SKILL.md) | 사람 편집을 유지하며 오래된 저장 거절, AI 결과는 후보로 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/human-edit-ai-candidate-preservation.zip) |
+| [human-edit-ai-candidate-preservation](../../skills/human-edit-ai-candidate-preservation/SKILL.md) | 사람 편집을 유지하며 오래된 저장 거절, AI 결과는 후보로 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/human-edit-ai-candidate-preservation-v0.2.1/human-edit-ai-candidate-preservation.zip) |
 | [generation-guarded-status-cache](../../skills/generation-guarded-status-cache/SKILL.md) | 중복 상태 조회 병합, 늦은 응답 격리 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/generation-guarded-status-cache.zip) |
 
 [설치 파일의 SHA-256 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/SHA256SUMS.txt)

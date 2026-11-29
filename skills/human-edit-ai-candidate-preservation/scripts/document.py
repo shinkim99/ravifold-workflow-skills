@@ -45,13 +45,18 @@ class Document:
             self._candidates.append(Candidate(based_on, text))
             return len(self._candidates) - 1
 
+    def _candidate(self, index):
+        if type(index) is not int or index < 0:
+            raise IndexError("expected an issued candidate ID")
+        return self._candidates[index]
+
     def get_candidate(self, index):
         with self._lock:
-            return self._candidates[index]
+            return self._candidate(index)
 
     def accept_candidate(self, index, reviewed_revision):
         with self._lock:
-            return self._replace(reviewed_revision, self._candidates[index].text)
+            return self._replace(reviewed_revision, self._candidate(index).text)
 
 
 def demo():
