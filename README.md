@@ -18,7 +18,7 @@ Audit completed battery cycles and the mass basis used for discharge capacity. R
 
 ### Skill Package Validator
 
-Find missing references, invalid paths, and files that differ from a trusted source before sharing an agent skill. [Examples and installation](https://github.com/shinkim99/skill-package-validator)
+Verify a release folder in one command. Check the expected ZIPs and checksums, then find missing references or unclosed code blocks before uploading. [Examples and installation](https://github.com/shinkim99/skill-package-validator)
 
 ## Skill collections
 

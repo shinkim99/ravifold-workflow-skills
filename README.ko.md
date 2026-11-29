@@ -18,7 +18,7 @@ Codex와 Claude Code에서 컨텍스트를 얼마나 썼는지 Windows 팝업과
 
 ### Skill Package Validator
 
-에이전트 스킬을 배포하기 전에 ZIP의 누락된 참조, 잘못된 경로, 원본과 달라진 파일을 찾아보세요. [예제와 설치](https://github.com/shinkim99/skill-package-validator/blob/main/README.ko.md)
+업로드 전 릴리스 폴더의 ZIP과 체크섬을 한 번에 대조하고, 빠진 참조와 닫히지 않은 코드 블록을 찾아보세요. [예제와 설치](https://github.com/shinkim99/skill-package-validator/blob/main/README.ko.md)
 
 ## 작업별 스킬 모음
 
