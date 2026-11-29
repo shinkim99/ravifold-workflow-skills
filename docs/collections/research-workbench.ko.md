@@ -8,13 +8,13 @@
 
 | 스킬 | 용도 | 설치 ZIP |
 |---|---|---|
-| [rawdata-ingest](../../skills/rawdata-ingest/SKILL.md) | CSV 헤더·단위 정규화와 원본·메타데이터 중복 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/rawdata-ingest-v0.2.1/rawdata-ingest.zip) |
-| [chart-render](../../skills/chart-render/SKILL.md) | 동일 정규화 데이터로 분포·추세 차트와 PNG·SVG 내보내기 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/chart-render.zip) |
-| [chart-interaction](../../skills/chart-interaction/SKILL.md) | 차트 모드별 줌·팬·리셋 범위 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/chart-interaction.zip) |
-| [data-library](../../skills/data-library/SKILL.md) | IndexedDB 데이터 분류·즐겨찾기·검증된 JSON 복원 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/data-library.zip) |
-| [scholarly-api-search](../../skills/scholarly-api-search/SKILL.md) | Crossref·Europe PMC 공개 조회 및 재조회 DOI·출처 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/scholarly-api-search.zip) |
-| [keyword-grade-screening](../../skills/keyword-grade-screening/SKILL.md) | 키워드·분류 코드 선별과 별도 검토 등급 기록 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/keyword-grade-screening.zip) |
-| [multi-model-cross-validation](../../skills/multi-model-cross-validation/SKILL.md) | 모델별 주장과 상충하는 검토 근거의 출처 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/multi-model-cross-validation.zip) |
-| [report-generation](../../skills/report-generation/SKILL.md) | 편집·검토·인용을 Markdown에 담고 저장 파일 바이트 확인 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/report-generation-v0.2.1/report-generation.zip) |
+| [구분자와 단위가 다른 측정표 읽기](../skills/rawdata-ingest.ko.md) | CSV 헤더·단위 정규화와 원본·메타데이터 중복 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/rawdata-ingest-v0.2.1/rawdata-ingest.zip) |
+| [기록 순서를 살려 추세와 분포 그리기](../skills/chart-render.ko.md) | 동일 정규화 데이터로 분포·추세 차트와 PNG·SVG 내보내기 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/chart-render.zip) |
+| [차트별 확대 위치 기억하기](../skills/chart-interaction.ko.md) | 차트 모드별 줌·팬·리셋 범위 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/chart-interaction.zip) |
+| [브라우저에 저장한 기록과 즐겨찾기 복원하기](../skills/data-library.ko.md) | IndexedDB 데이터 분류·즐겨찾기·검증된 JSON 복원 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/data-library.zip) |
+| [두 문헌 검색에서 겹치거나 빠진 DOI 찾기](../skills/scholarly-api-search.ko.md) | Crossref·Europe PMC 공개 조회 및 재조회 DOI·출처 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/scholarly-api-search.zip) |
+| [자료를 먼저 선별하고 근거 있는 등급만 붙이기](../skills/keyword-grade-screening.ko.md) | 키워드·분류 코드 선별과 별도 검토 등급 기록 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/keyword-grade-screening.zip) |
+| [검토자들이 다르게 판단한 이유 보존하기](../skills/multi-model-cross-validation.ko.md) | 모델별 주장과 상충하는 검토 근거의 출처 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/multi-model-cross-validation.zip) |
+| [저장된 보고서가 생성한 파일과 같은지 확인하기](../skills/report-generation.ko.md) | 편집·검토·인용을 Markdown에 담고 저장 파일 바이트 확인 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/report-generation-v0.2.1/report-generation.zip) |
 
-[설치 파일의 SHA-256 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/SHA256SUMS.txt)
+[v0.2.0 묶음의 SHA-256 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/SHA256SUMS.txt)

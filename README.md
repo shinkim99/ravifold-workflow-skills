@@ -1,24 +1,31 @@
 # Ravifold
 
-![Ravifold folded-paper cover](docs/ravifold-cover.webp)
-
 [한국어](README.ko.md)
 
-Ravifold makes tools for inspecting coding-agent work, auditing research data, and checking releases.
+Check what changed after your coding agent edits a project, and see how much context is left during a long session.
 
-## Start here
+## Refactor for Change
 
-### Context Meter
+Do you edit two files every time you change the JSON format for search and status? Give the agent **one change you expect to make next** and rehearse it on both versions of the code. In the example, four HTTP routes keep their original responses, and the next change touches **one file instead of two**.
 
-See how many tokens are left in Codex or Claude Code from a Windows popup. Open the larger panel to see how far you are from the 80% reference line. [Examples and installation](https://github.com/shinkim99/codex-context-meter)
+> “Append a newline to every JSON response. Show me which files you had to edit before and after the refactor, and what the endpoints returned.”
 
-### Research Audit Skills
+[See the results and install this skill](docs/skills/refactor-for-change.md) · [Run the example](skills/refactor-for-change/scripts/rehearsal.py)
 
-Audit completed battery cycles and the mass basis used for discharge capacity. Review CNT conductivity by measurement direction and independent specimens. [Examples and installation](https://github.com/shinkim99/ravifold-research-skills)
+## Context Meter
 
-### Skill Package Validator
+Check the latest context reading before continuing a long Codex or Claude Code session. A small Windows popup shows the remaining tokens. The larger panel also shows **how far you are from the 80% reference line**. At 363,523 tokens out of an effective 475,000, you have 111,477 tokens left and 16,477 before that line.
 
-Verify a release folder in one command. Check the expected ZIPs and checksums, then find missing references or unclosed code blocks before uploading. [Examples and installation](https://github.com/shinkim99/skill-package-validator)
+After installation, open the popup with `$codex-context-meter popup` in Codex or `/claude-context-meter popup` in Claude Code.
+
+[See the popup and installation guide](https://github.com/shinkim99/codex-context-meter) · [Download for Codex or Claude Code](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [Check a saved JSON reading](docs/skills/limit.md)
+
+<details>
+<summary>View the remaining tokens and the 80% line in the panel</summary>
+
+![Context Meter panel showing recent input and remaining tokens](https://raw.githubusercontent.com/shinkim99/codex-context-meter/v0.1.2/docs/context-headroom.png)
+
+</details>
 
 ## Skill collections
 
@@ -29,4 +36,16 @@ Verify a release folder in one command. Check the expected ZIPs and checksums, t
 
 [Workflow archive and checksums](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/v0.2.0)
 
+## More Ravifold tools
+
+### Research Audit Skills
+
+Audit completed battery cycles and the mass basis used for discharge capacity. Review CNT conductivity by measurement direction and independent specimens. [Examples and installation](https://github.com/shinkim99/ravifold-research-skills)
+
+### Skill Package Validator
+
+Verify a release folder in one command. Check the expected ZIPs and checksums, then find missing references or unclosed code blocks before uploading. [Examples and installation](https://github.com/shinkim99/skill-package-validator)
+
 [Rebuild Studio skill definitions](rebuild-studio-skills/README.md) are available separately and require access to the Rebuild Studio application.
+
+![Ravifold](docs/ravifold-cover.webp)

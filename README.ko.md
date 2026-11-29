@@ -1,24 +1,31 @@
-# Ravifold · 라피폴드
-
-![Ravifold folded-paper cover](docs/ravifold-cover.webp)
+# 라피폴드 · Ravifold
 
 [English](README.md)
 
-라피폴드는 코딩 에이전트의 작업을 확인하고, 연구 데이터를 검수하고, 배포 결과를 살펴보는 도구를 만듭니다.
+코딩 에이전트가 수정한 동작을 확인하고, 긴 작업에서 남은 컨텍스트를 살펴보는 도구입니다.
 
-## 여기서 시작하세요
+## Refactor for Change · 다음 변경으로 리팩터링 검증하기
 
-### Context Meter
+검색 API와 상태 API의 JSON 형식을 바꿀 때마다 두 파일을 고치고 있나요? 에이전트에게 **다음에 들어올 변경 하나**를 주고, 리팩터링 전후 사본에서 각각 적용해 보세요. 예제에서는 네 HTTP 경로의 응답을 보존하면서 다음 수정에 필요한 파일이 **2개에서 1개**로 줄었습니다.
 
-Windows 팝업에서 Codex와 Claude Code의 남은 토큰을 확인하세요. 큰 패널에서는 80% 참고선까지의 거리도 토큰으로 볼 수 있습니다. [예제와 설치](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md)
+> “JSON 응답 끝에 줄바꿈 하나를 추가해 줘. 구조 변경 전후에 어느 파일을 고쳐야 하는지와 실제 응답 차이를 보여 줘.”
 
-### Research Audit Skills
+[예제 결과와 한 스킬 설치](docs/skills/refactor-for-change.ko.md) · [실행 코드](skills/refactor-for-change/scripts/rehearsal.py)
 
-배터리 충방전에서 완료 사이클과 방전 용량의 질량 기준을 확인하고, CNT 전도도는 측정 방향과 독립 시편 수를 검토하세요. [예제와 설치](https://github.com/shinkim99/ravifold-research-skills/blob/main/README.ko.md)
+## Context Meter · 현재 채팅의 남은 토큰 보기
 
-### Skill Package Validator
+긴 작업을 계속할지 인계를 준비할지 판단할 때, Codex 또는 Claude Code의 최근 측정값을 확인하세요. 작은 Windows 팝업은 남은 토큰을, 큰 패널은 **80% 참고선까지 남은 토큰**도 표시합니다. 예를 들어 최근 입력이 363,523이고 실효 한도가 475,000이면 전체 여유는 111,477토큰, 80% 선까지는 16,477토큰입니다.
 
-업로드 전 릴리스 폴더의 ZIP과 체크섬을 한 번에 대조하고, 빠진 참조와 닫히지 않은 코드 블록을 찾아보세요. [예제와 설치](https://github.com/shinkim99/skill-package-validator/blob/main/README.ko.md)
+설치 후 Codex에서 `$codex-context-meter popup`, Claude Code에서 `/claude-context-meter popup`으로 엽니다.
+
+[팝업 화면과 설치 안내](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md) · [Codex·Claude Code 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [저장한 JSON으로 기준선 확인](docs/skills/limit.ko.md)
+
+<details>
+<summary>남은 토큰과 80% 선이 표시된 패널 보기</summary>
+
+![최근 입력과 남은 토큰을 표시하는 Context Meter 패널](https://raw.githubusercontent.com/shinkim99/codex-context-meter/v0.1.2/docs/context-headroom.png)
+
+</details>
 
 ## 작업별 스킬 모음
 
@@ -29,4 +36,16 @@ Windows 팝업에서 Codex와 Claude Code의 남은 토큰을 확인하세요. �
 
 [워크플로 전체 ZIP과 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/v0.2.0)
 
+## 다른 라피폴드 도구
+
+### Research Audit Skills
+
+배터리 충방전에서 완료 사이클과 방전 용량의 질량 기준을 확인하고, CNT 전도도는 측정 방향과 독립 시편 수를 검토하세요. [예제와 설치](https://github.com/shinkim99/ravifold-research-skills/blob/main/README.ko.md)
+
+### Skill Package Validator
+
+업로드 전 릴리스 폴더의 ZIP과 체크섬을 한 번에 대조하고, 빠진 참조와 닫히지 않은 코드 블록을 찾아보세요. [예제와 설치](https://github.com/shinkim99/skill-package-validator/blob/main/README.ko.md)
+
 [Rebuild Studio 스킬 문서](rebuild-studio-skills/README.md)는 별도로 제공하며 실행하려면 Rebuild Studio 프로그램에 접근할 수 있어야 합니다.
+
+![Ravifold](docs/ravifold-cover.webp)
