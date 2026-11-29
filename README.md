@@ -28,3 +28,5 @@ Verify a release folder in one command. Check the expected ZIPs and checksums, t
 - [Agent workflow operations](docs/collections/agent-operations.md) · Prepare project instructions, read model usage and costs, and verify handoffs and the selected source evidence.
 
 [Workflow archive and checksums](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/v0.2.0)
+
+[Rebuild Studio skill definitions](rebuild-studio-skills/README.md) are available separately and require access to the Rebuild Studio application.

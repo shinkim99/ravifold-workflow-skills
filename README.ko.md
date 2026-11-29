@@ -28,3 +28,5 @@ Windows 팝업에서 Codex와 Claude Code의 남은 토큰을 확인하세요. �
 - [에이전트 작업 운영](docs/collections/agent-operations.ko.md) · 새 프로젝트 지침을 만들고, 모델 사용량과 비용을 읽고, 작업 인계와 참조 자료의 근거를 확인합니다.
 
 [워크플로 전체 ZIP과 체크섬](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/v0.2.0)
+
+[Rebuild Studio 스킬 문서](rebuild-studio-skills/README.md)는 별도로 제공하며 실행하려면 Rebuild Studio 프로그램에 접근할 수 있어야 합니다.
