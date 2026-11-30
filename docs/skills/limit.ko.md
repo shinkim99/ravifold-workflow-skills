@@ -14,6 +14,20 @@
 python scripts/reading.py references/reading.json --threshold 80
 ```
 
+## Codex에서 현재 측정값 저장하기
+
+[Codex용 Context Meter ZIP](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip)과 아래 `limit` ZIP을 풉니다. Windows PowerShell에서 두 스킬 폴더가 들어 있는 디렉터리로 이동해 실행하세요. `limit`에는 Python 3.11 이상을 사용하세요.
+
+```powershell
+$reading = python ./codex-context-meter/scripts/context_meter.py status --json
+if ($LASTEXITCODE -eq 0) {
+    Set-Content -LiteralPath meter.json -Value $reading -Encoding ascii
+    python ./limit/scripts/reading.py meter.json --threshold 80
+}
+```
+
+실제 작업 중인 Codex 세션에서 실행하세요. 측정값 또는 대기 상태가 그대로 전달됩니다. `limit`은 저장한 입력의 관측 시각을 유지하고 기준선 도달 여부를 계산합니다.
+
 ## 이 스킬 설치
 
 ```sh

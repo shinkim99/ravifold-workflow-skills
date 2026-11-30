@@ -14,6 +14,20 @@ Run from the extracted skill directory.
 python scripts/reading.py references/reading.json --threshold 80
 ```
 
+## Save the current Codex measurement
+
+Extract the [Codex Context Meter ZIP](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip) and the `limit` ZIP below. In Windows PowerShell, start from the directory that contains both skill folders. Use Python 3.11 or later for `limit`.
+
+```powershell
+$reading = python ./codex-context-meter/scripts/context_meter.py status --json
+if ($LASTEXITCODE -eq 0) {
+    Set-Content -LiteralPath meter.json -Value $reading -Encoding ascii
+    python ./limit/scripts/reading.py meter.json --threshold 80
+}
+```
+
+Run this from the Codex session being measured. A waiting reading stays waiting. `limit` preserves the observation timestamp and reports whether the saved reading reached the threshold.
+
 ## Install this skill
 
 ```sh
