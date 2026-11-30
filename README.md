@@ -14,11 +14,11 @@ Do you edit two files every time you change the JSON format for search and statu
 
 ## Context Meter
 
-Check the latest context reading before continuing a long Codex or Claude Code session. A small Windows popup shows the remaining tokens. The larger panel also shows **how far you are from the 80% reference line**. At 363,523 tokens out of an effective 475,000, you have 111,477 tokens left and 16,477 before that line.
+Check the latest context reading before continuing a long Codex session. A small Windows popup shows the remaining tokens. The larger panel also shows **how far you are from the 80% reference line**. At 363,523 tokens out of an effective 475,000, you have 111,477 tokens left and 16,477 before that line. **Claude Cowork is unsupported.**
 
-After installation, open the popup with `$codex-context-meter popup` in Codex or `/claude-context-meter popup` in Claude Code.
+After installation, open the popup with `$codex-context-meter popup` in Codex.
 
-[See the popup and installation guide](https://github.com/shinkim99/codex-context-meter) · [Download for Codex or Claude Code](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [Check a saved JSON reading](docs/skills/limit.md)
+[See the popup and installation guide](https://github.com/shinkim99/codex-context-meter) · [Download for Codex](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip) · [Check a saved JSON reading](docs/skills/limit.md)
 
 <details>
 <summary>View the remaining tokens and the 80% line in the panel</summary>

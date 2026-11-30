@@ -2,7 +2,7 @@
 
 [English](limit.md) · [스킬 모음](../collections/agent-operations.ko.md)
 
-Context Meter가 출력한 JSON에 측정 시각, 최근 입력, 실효 한도가 있으면 지정한 기준선까지 계산합니다. 팝업을 보려면 메인 화면의 Context Meter를 여세요.
+`limit`은 Context Meter가 저장한 JSON의 측정 시각, 최근 입력, 실효 한도로 기준선을 계산합니다. 현재 세션을 직접 측정하는 기능은 Codex용 Context Meter에서 제공합니다. Claude Cowork의 현재 사용량은 미지원입니다.
 
 ## 사용 예
 

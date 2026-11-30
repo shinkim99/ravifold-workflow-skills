@@ -2,7 +2,7 @@
 
 [한국어](limit.ko.md) · [Collection](../collections/agent-operations.md)
 
-Read a saved Context Meter JSON containing the timestamp, recent input and effective capacity. Select a threshold to calculate its token count and whether the reading reached it. For a live popup, open Context Meter from the project home page.
+`limit` checks a saved Context Meter JSON containing the measurement timestamp, recent input and effective capacity against a threshold. Use the Codex Context Meter for live session measurements. Live usage in Claude Cowork is unsupported.
 
 ## Try it
 

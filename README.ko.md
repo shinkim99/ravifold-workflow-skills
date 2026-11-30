@@ -14,11 +14,11 @@
 
 ## Context Meter · 현재 채팅의 남은 토큰 보기
 
-긴 작업을 계속할지 인계를 준비할지 판단할 때, Codex 또는 Claude Code의 최근 측정값을 확인하세요. 작은 Windows 팝업은 남은 토큰을, 큰 패널은 **80% 참고선까지 남은 토큰**도 표시합니다. 예를 들어 최근 입력이 363,523이고 실효 한도가 475,000이면 전체 여유는 111,477토큰, 80% 선까지는 16,477토큰입니다.
+긴 작업을 계속할지 인계를 준비할지 판단할 때, Codex 채팅의 최근 측정값을 확인하세요. 작은 Windows 팝업은 남은 토큰을, 큰 패널은 **80% 참고선까지 남은 토큰**도 표시합니다. 예를 들어 최근 입력이 363,523이고 실효 한도가 475,000이면 전체 여유는 111,477토큰, 80% 선까지는 16,477토큰입니다. **Claude Cowork는 미지원입니다.**
 
-설치 후 Codex에서 `$codex-context-meter popup`, Claude Code에서 `/claude-context-meter popup`으로 엽니다.
+설치 후 Codex에서 `$codex-context-meter popup`으로 엽니다.
 
-[팝업 화면과 설치 안내](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md) · [Codex·Claude Code 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [저장한 JSON으로 기준선 확인](docs/skills/limit.ko.md)
+[팝업 화면과 설치 안내](https://github.com/shinkim99/codex-context-meter/blob/main/README.ko.md) · [Codex용 ZIP](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip) · [저장한 JSON으로 기준선 확인](docs/skills/limit.ko.md)
 
 <details>
 <summary>남은 토큰과 80% 선이 표시된 패널 보기</summary>
