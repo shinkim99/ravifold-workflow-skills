@@ -4,12 +4,12 @@
 
 장비 CSV를 공통 형식으로 정리하고, 같은 측정값으로 차트를 만든 뒤 결과 보고서의 저장 사본까지 확인합니다. 문헌 검색 결과는 DOI와 제공자별 출처를 함께 남깁니다.
 
-먼저 `rawdata-ingest`와 `chart-render`의 예제를 이어서 실행해 보세요. 섭씨·켈빈 입력을 같은 레코드로 맞추고 0과 결측값을 구분합니다. 이어서 `report-generation`으로 보고서를 만든 뒤 저장된 파일의 SHA-256을 대조할 수 있습니다.
+**대표 스킬** [장비 CSV에서 추세와 분포 그리기](../skills/chart-render.ko.md). `chart-render` 묶음 ZIP에는 `rawdata-ingest`의 정규화 어댑터가 들어 있습니다. 섭씨·켈빈 입력을 같은 레코드로 맞추고 0과 결측값을 구분합니다.
 
 | 스킬 | 용도 | 설치 ZIP |
 |---|---|---|
 | [구분자와 단위가 다른 측정표 읽기](../skills/rawdata-ingest.ko.md) | CSV 헤더·단위 정규화와 원본·메타데이터 중복 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/rawdata-ingest-v0.2.1/rawdata-ingest.zip) |
-| [기록 순서를 살려 추세와 분포 그리기](../skills/chart-render.ko.md) | 동일 정규화 데이터로 분포·추세 차트와 PNG·SVG 내보내기 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/chart-render.zip) |
+| [장비 CSV에서 추세와 분포 그리기](../skills/chart-render.ko.md) | CSV 정규화 어댑터를 포함한 PNG·SVG 출력 묶음 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/chart-render.zip) |
 | [차트별 확대 위치 기억하기](../skills/chart-interaction.ko.md) | 차트 모드별 줌·팬·리셋 범위 보존 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/chart-interaction.zip) |
 | [브라우저에 저장한 기록과 즐겨찾기 복원하기](../skills/data-library.ko.md) | IndexedDB 데이터 분류·즐겨찾기·검증된 JSON 복원 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/data-library.zip) |
 | [두 문헌 검색에서 겹치거나 빠진 DOI 찾기](../skills/scholarly-api-search.ko.md) | Crossref·Europe PMC 공개 조회 및 재조회 DOI·출처 대조 | [ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/v0.2.0/scholarly-api-search.zip) |

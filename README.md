@@ -27,6 +27,12 @@ After installation, open the popup with `$codex-context-meter popup` in Codex.
 
 </details>
 
+## Chart Render · From equipment CSV to trend and distribution charts
+
+The `chart-render` skill ships with the CSV adapter from `rawdata-ingest`. Export PNG and SVG from time and temperature CSV or normalized JSON, then check that both views agree on observation count, missing count, and temperature range.
+
+[Worked example and installation](docs/skills/chart-render.md) · [Bundle ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/chart-render.zip)
+
 ## Skill collections
 
 - [Research data and reporting](docs/collections/research-workbench.md) · Normalize equipment CSV files, chart the same measurements, and verify the saved report. Compare literature searches by DOI while retaining each provider record.

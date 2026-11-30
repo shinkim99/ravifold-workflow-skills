@@ -1,23 +1,25 @@
-# 기록 순서를 살려 추세와 분포 그리기
+# 장비 CSV에서 추세와 분포 그리기
 
 [English](chart-render.md) · [스킬 모음](../collections/research-workbench.ko.md)
 
-시간과 온도를 담은 측정 JSON을 받아 PNG나 SVG를 만듭니다. 추세에서는 결측 위치에 선이 끊기고, 분포에서는 측정한 값만 집계합니다. Matplotlib이 필요합니다.
+대표 스킬 `chart-render`는 측정값을 추세와 분포 차트로 출력합니다. 원본 CSV는 묶음에 포함된 [rawdata-ingest 어댑터](rawdata-ingest.ko.md)로 먼저 정규화합니다. 이미 `measurement-records/1` 형식의 JSON이 있으면 바로 차트를 만들 수 있습니다. Python과 Matplotlib이 필요합니다.
 
 ## 사용 예
 
-같은 시각의 온도가 20, 0, 15 순서로 들어오면 그 순서대로 점을 잇습니다. 기본 예제의 출력 요약에는 관측 2개와 결측 1개가 표시됩니다.
-
-압축을 푼 스킬 폴더에서 실행하세요.
+압축을 푼 `chart-render` 폴더에서 실행하세요.
 
 ```sh
-python scripts/render_chart.py references/measurements.json trend.svg --view trend
+python scripts/normalize_csv.py references/measurements.csv normalized.json
+python scripts/render_chart.py normalized.json trend.png --view trend
+python scripts/render_chart.py normalized.json distribution.svg --view distribution
 ```
+
+두 출력 요약에 관측 2건, 결측 1건, 온도 범위 0~20.5°C가 표시됩니다. 실측한 0°C는 집계에 남고, 결측 위치에서 추세선이 끊깁니다. 같은 시각에 여러 값이 있으면 추세선은 입력 순서를 유지합니다.
+
+CSV는 초·섭씨(`elapsed_s`, `temperature_c`) 또는 밀리초·켈빈(`elapsed_ms`, `temperature_k`) 헤더를 사용할 수 있습니다. 탭이나 세미콜론 파일은 정규화할 때 `--delimiter tab` 또는 `--delimiter semicolon`을 지정합니다. 정규화 파일과 차트는 새 이름으로 저장하세요.
 
 ## 이 스킬 설치
 
-```sh
-npx skills add shinkim99/ravifold-workflow-skills --skill chart-render
-```
+ZIP을 풀어 `SKILL.md`가 들어 있는 `chart-render` 폴더를 사용하는 에이전트의 스킬 경로로 옮기세요. 원본 파일의 해시·중복 검사에는 독립 배포된 [rawdata-ingest](rawdata-ingest.ko.md)를 사용합니다.
 
-[설치 ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/chart-render.zip) · [SHA-256](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/SHA256SUMS.txt) · [실행 지침](../../skills/chart-render/SKILL.md)
+[설치 ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/chart-render.zip) · [SHA-256](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/SHA256SUMS.txt) · [실행 지침](../../skills/chart-render/SKILL.md)

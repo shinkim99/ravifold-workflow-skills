@@ -1,23 +1,25 @@
-# Plot a trend without losing acquisition order
+# Plot equipment CSV as a trend and distribution
 
 [한국어](chart-render.ko.md) · [Collection](../collections/research-workbench.md)
 
-Turn a measurement JSON with elapsed time and temperature into PNG or SVG. Missing temperatures create gaps in the trend and are excluded from the histogram. Requires Matplotlib.
+The `chart-render` skill exports trend and distribution charts. The bundle includes the [rawdata-ingest adapter](rawdata-ingest.md) for raw CSV. If your input already uses `measurement-records/1` JSON, send it directly to the renderer. Requires Python and Matplotlib.
 
 ## Try it
 
-Three readings at the same timestamp retain their input order, including a sequence of 20, 0 and 15. The bundled fixture reports two observations and one missing value.
-
-Run from the extracted skill directory.
+Run from the extracted `chart-render` folder.
 
 ```sh
-python scripts/render_chart.py references/measurements.json trend.svg --view trend
+python scripts/normalize_csv.py references/measurements.csv normalized.json
+python scripts/render_chart.py normalized.json trend.png --view trend
+python scripts/render_chart.py normalized.json distribution.svg --view distribution
 ```
+
+Both runs report two observations, one missing value, and a range of 0–20.5°C. The observed zero stays in the count, and the missing value leaves a gap in the trend. Readings sharing a timestamp keep their input order.
+
+CSV headers can use seconds and Celsius (`elapsed_s`, `temperature_c`) or milliseconds and Kelvin (`elapsed_ms`, `temperature_k`). Use `--delimiter tab` or `--delimiter semicolon` for those exports. Give normalized files and charts new output names.
 
 ## Install this skill
 
-```sh
-npx skills add shinkim99/ravifold-workflow-skills --skill chart-render
-```
+Extract the ZIP and move the `chart-render` folder containing `SKILL.md` into your agent's skill directory. Use the standalone [rawdata-ingest skill](rawdata-ingest.md) to audit source-file hashes and duplicate imports.
 
-[Download ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/chart-render.zip) · [SHA-256](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.1/SHA256SUMS.txt) · [Skill instructions](../../skills/chart-render/SKILL.md)
+[Download ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/chart-render.zip) · [SHA-256](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/SHA256SUMS.txt) · [Skill instructions](../../skills/chart-render/SKILL.md)

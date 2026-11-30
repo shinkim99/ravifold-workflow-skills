@@ -27,6 +27,12 @@
 
 </details>
 
+## Chart Render · 장비 CSV에서 추세와 분포 만들기
+
+대표 스킬 `chart-render`에 `rawdata-ingest`의 CSV 정규화 어댑터를 묶었습니다. 시간·온도 CSV나 측정 JSON으로 PNG·SVG를 만들고, 두 차트의 관측 건수·결측 건수·온도 범위를 확인할 수 있습니다.
+
+[사용 예제와 설치](docs/skills/chart-render.ko.md) · [묶음 ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/download/chart-render-v0.2.2/chart-render.zip)
+
 ## 작업별 스킬 모음
 
 - [연구 데이터와 보고](docs/collections/research-workbench.ko.md) · 장비 CSV를 공통 형식으로 정리하고, 같은 측정값으로 차트를 만든 뒤 결과 보고서의 저장 사본까지 확인합니다. 문헌 검색 결과는 DOI와 제공자별 출처를 함께 남깁니다.
