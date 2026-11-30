@@ -14,6 +14,17 @@
 python scripts/catalog.py --demo
 ```
 
+## 패키지 검증에서 카탈로그 미리 보기까지
+
+대표 스킬 `oss-radar-register-skill`을 실행하기 전에 [Skill Package Validator](https://github.com/shinkim99/skill-package-validator/blob/main/README.ko.md)로 ZIP의 구조와 참조를 검사합니다. ZIP과 `SHA256SUMS.txt`는 같은 고정 릴리스에서 받습니다. 체크섬을 릴리스 기록에서 가져와 검사기의 `--sha256`과 등록 행의 `sha256`에 동일하게 사용하세요.
+
+```sh
+python validate_package.py chart-render.zip --sha256 EXPECTED_SHA256
+python catalog.py catalog.json proposed-row.json chart-render.zip
+```
+
+첫 명령이 통과하면 두 번째 명령을 실행합니다. `proposed-row.json`에는 `name`, `runtime`, `description`, `download`, `sha256`이 들어갑니다. 두 스크립트의 경로는 압축을 푼 각 스킬의 `scripts/` 폴더에 맞춰 지정합니다. 카탈로그 JSON 출력에서 해당 행의 변경을 확인할 수 있습니다. 이 연결은 실제 [chart-render v0.2.2 ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/chart-render-v0.2.2)으로 검증했습니다.
+
 ## 이 스킬 설치
 
 ```sh

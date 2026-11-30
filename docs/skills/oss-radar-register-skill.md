@@ -14,6 +14,17 @@ Run from the extracted skill directory.
 python scripts/catalog.py --demo
 ```
 
+## From package validation to catalog preview
+
+Before running `oss-radar-register-skill`, use [Skill Package Validator](https://github.com/shinkim99/skill-package-validator) to check the archive layout and references. Get the archive and `SHA256SUMS.txt` from the same pinned release. Use that release digest for both the validator's `--sha256` and the proposed row's `sha256`.
+
+```sh
+python validate_package.py chart-render.zip --sha256 EXPECTED_SHA256
+python catalog.py catalog.json proposed-row.json chart-render.zip
+```
+
+Run the second command after validation passes. The proposed row contains `name`, `runtime`, `description`, `download`, and `sha256`. Point each command to the script in its extracted skill's `scripts/` folder. Review the resulting catalog JSON to confirm the updated row. The workflow was verified with the public [chart-render v0.2.2 ZIP](https://github.com/shinkim99/ravifold-workflow-skills/releases/tag/chart-render-v0.2.2).
+
 ## Install this skill
 
 ```sh
