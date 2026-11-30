@@ -18,6 +18,10 @@ Both runs report two observations, one missing value, and a range of 0–20.5°C
 
 CSV headers can use seconds and Celsius (`elapsed_s`, `temperature_c`) or milliseconds and Kelvin (`elapsed_ms`, `temperature_k`). Use `--delimiter tab` or `--delimiter semicolon` for those exports. Give normalized files and charts new output names.
 
+## Optional · Record the chart results in a report
+
+For a report, copy the chart command's observation count, missing count, and range into `summary`. Write the interpretation in `analysis` and link the normalized JSON and rendered chart in `references`. Follow the [report-generation](report-generation.md) example to render Markdown and check the saved file against the producer's receipt. This manual handoff and SHA-256 readback were verified with the public synthetic fixture.
+
 ## Install this skill
 
 Extract the ZIP and move the `chart-render` folder containing `SKILL.md` into your agent's skill directory. Use the standalone [rawdata-ingest skill](rawdata-ingest.md) to audit source-file hashes and duplicate imports.

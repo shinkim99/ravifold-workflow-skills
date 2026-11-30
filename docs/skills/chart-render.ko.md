@@ -18,6 +18,10 @@ python scripts/render_chart.py normalized.json distribution.svg --view distribut
 
 CSV는 초·섭씨(`elapsed_s`, `temperature_c`) 또는 밀리초·켈빈(`elapsed_ms`, `temperature_k`) 헤더를 사용할 수 있습니다. 탭이나 세미콜론 파일은 정규화할 때 `--delimiter tab` 또는 `--delimiter semicolon`을 지정합니다. 정규화 파일과 차트는 새 이름으로 저장하세요.
 
+## 선택 · 차트 결과를 보고서로 남기기
+
+보고서가 필요하면 차트 명령의 출력 요약에서 관측·결측 건수와 범위를 `summary`에 옮기고, 해석은 `analysis`에 작성합니다. `references`에는 정규화한 JSON과 출력 차트의 링크를 넣습니다. [report-generation](report-generation.ko.md) 예제처럼 Markdown을 만든 뒤 생성 영수증으로 저장 사본을 대조합니다. 공개 합성 예제에서 이 수동 인계와 SHA-256 일치를 확인했습니다.
+
 ## 이 스킬 설치
 
 ZIP을 풀어 `SKILL.md`가 들어 있는 `chart-render` 폴더를 사용하는 에이전트의 스킬 경로로 옮기세요. 원본 파일의 해시·중복 검사에는 독립 배포된 [rawdata-ingest](rawdata-ingest.ko.md)를 사용합니다.
